@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Database
+dev.db
+*.db
+*.legacy-backup
+
+# Environment
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Qoder Sites
+*.qoder.site
+
+# Dev
+dev/
+
+# 开发过程截图（可能含个人信息，不进版本库）
+screenshots/

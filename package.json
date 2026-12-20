@@ -1,0 +1,40 @@
+{
+  "name": "five-years-later",
+  "version": "1.0.0",
+  "description": "五年后的我 - 个人成长助手",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:client\" \"npm run dev:server\"",
+    "dev:client": "vite",
+    "dev:server": "node --watch src/server/index.mjs",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "demo": "vite build && node src/server/demo.mjs",
+    "db:migrate": "node src/server/migrate-cli.mjs",
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "try:image": "node scripts/try-image.mjs",
+    "make:scene": "node scripts/make-scene.mjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.18.5"
+  },
+  "devDependencies": {
+    "@hono/node-server": "^1.13.7",
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/sql.js": "^1.4.9",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.0",
+    "dotenv": "^16.4.7",
+    "hono": "^4.6.14",
+    "postcss": "^8.4.49",
+    "sql.js": "^1.11.0",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3"
+  }
+}

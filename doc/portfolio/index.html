@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>五年后的我 作品集</title>
+<meta name="claude:search" content="一个产品作品集案例页：《五年后的我》，一个陪大学生把第一步做好的 AI 分身网站。按项目背景、调研、痛点、机会点、设计、设计理由、开发过程、测试、结果和迭代的顺序讲完整个项目。樱花粉和深靛色的长页面，配产品截图、版本时间线和前后对比条。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  个人作品集，温柔但讲证据：像一本写满又划掉的旧日程本
+   IDEA   产品里的那本“旧日程本”和 TA 带回来的清单：日期、划掉的行、留下来的日子
+   PICTURE 首屏是产品首页截图；中段是 20 天 55 个版本的时间带；结果是前后对比条
+   COLOUR 樱花粉 #d14f86 领头，深靛 #262a55 作字和夜色，天空蓝 #5b8fd6 作辅助
+   TYPE   Noto Serif SC 标题（产品本身的宋体标题）+ Noto Sans SC 正文
+   LAYOUT 标题横跨顶部、截图在下；之后每节左边标题右边内容，手机上全部单列 */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff8fb,#161730);
+--paper:light-dark(#ffffff,#1f2142);
+--ink:light-dark(#262a55,#eef0ff);
+--soft:light-dark(#5d6290,#b7bbe6);
+--line:light-dark(#f0d9e4,#34375f);
+--pink:light-dark(#d14f86,#f07fae);
+--pinkbg:light-dark(#fde8f1,#3a2346);
+--sky:light-dark(#3f78c9,#8fb6f0);
+--skybg:light-dark(#e6f0fc,#1f2d4f);
+--mint:light-dark(#2f8f6f,#7fd3b4);
+--amber:light-dark(#fff3cf,#3d3520);
+--hero:light-dark(#262a55,#0e0f22)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif SC","Songti SC",serif;line-height:1.15;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:20px;margin-bottom:6px}
+p{margin:0 0 12px}
+img{max-width:100%;display:block}
+a{color:var(--pink)}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.hero{background:var(--hero);color:#fff;padding-bottom:0}
+.hero .who{color:#f6b8d2;font-size:15px;margin-bottom:14px}
+.hero h1{font-size:clamp(44px,7vw,84px);font-weight:900}
+.hero .lede{font-size:clamp(17px,1.8vw,21px);max-width:40em;margin:18px 0 0;color:#e3e5ff}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin:20px 0 28px;font-size:15px;color:#c9cdf5}
+.meta b{color:#fff;font-weight:500}
+.shot{border-radius:14px 14px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.15);border-bottom:0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.figs div{background:var(--paper);padding:18px max(2vw,16px)}
+.figs b{display:block;font:900 clamp(30px,3.4vw,42px)/1.1 "Noto Serif SC",serif;color:var(--pink);white-space:nowrap}
+.figs span{font-size:14px;color:var(--soft)}
+nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:none}
+nav.toc a{flex:none;text-decoration:none;color:var(--soft);font-size:14px;padding:6px 12px;border-radius:99px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--pinkbg);color:var(--pink);outline:none}
+.sec{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,56px);border-top:1px solid var(--line)}
+.sec>header .n{font-size:14px;color:var(--pink);margin-bottom:6px}
+.sec>header p{color:var(--soft);font-size:15px;margin-top:12px}
+.body{max-width:780px}
+.body>p{max-width:42em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px;margin:18px 0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card p{font-size:15px;color:var(--soft);margin:0}
+.card .k{font-size:13px;color:var(--pink);margin-bottom:4px}
+.quote{font-family:"Noto Serif SC",serif;font-size:clamp(19px,2vw,23px);line-height:1.6;border-left:3px solid var(--pink);padding:4px 0 4px 18px;margin:20px 0}
+.note{background:var(--amber);border-radius:10px;padding:12px 16px;font-size:15px;margin:16px 0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:14px 0}
+th{text-align:left;font-weight:500;color:var(--soft);border-bottom:1px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;vertical-align:top}
+td:first-child{font-weight:500}
+.receipt{background:#fffdf7;color:#2b2b3a;font:15px/1.9 "Noto Serif SC",serif;padding:22px 26px;border-radius:4px;box-shadow:0 8px 24px rgba(38,42,85,.15);max-width:330px;transform:rotate(-1.2deg);margin:6px 0 10px}
+.receipt h4{margin:0 0 6px;text-align:center;letter-spacing:.4em;font-size:16px}
+.receipt s{color:#9a9aae}
+.receipt .new{color:#c2407a}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.loop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+.loop span{background:var(--pinkbg);color:var(--ink);border-radius:99px;padding:6px 14px;font-size:15px;white-space:nowrap}
+.loop span.code{background:var(--skybg)}
+.loop i{color:var(--pink);font-style:normal}
+.legend{font-size:14px;color:var(--soft)}
+.legend em{font-style:normal;display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+figure{margin:18px 0}
+figure img{border-radius:12px;border:1px solid var(--line)}
+figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.gallery figure{margin:0}
+.phone{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);gap:16px;align-items:end}
+.tl{margin:18px 0 8px}
+.tl .row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:12px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line)}
+.tl .lab{font-size:15px;line-height:1.35}
+.tl .lab small{display:block;color:var(--soft);font-size:13px}
+.tl .track{position:relative;height:22px;background:repeating-linear-gradient(90deg,transparent 0 calc(5% - 1px),var(--line) calc(5% - 1px) 5%)}
+.tl .bar{position:absolute;top:3px;bottom:3px;border-radius:6px;background:var(--pink)}
+.tl .bar.cut{background:repeating-linear-gradient(45deg,var(--pink) 0 6px,transparent 6px 10px);border:1px solid var(--pink)}
+.tl .axis{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:12px;font-size:13px;color:var(--soft)}
+.tl .axis div:last-child{display:flex;justify-content:space-between}
+.db .row{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 9em;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.db .lab{font-size:15px;line-height:1.35}
+.db .lab small{display:block;color:var(--soft);font-size:13px}
+.db .tr{position:relative;height:26px}
+.db .was{position:absolute;left:0;top:4px;height:18px;border-radius:4px;background:var(--line)}
+.db .now{position:absolute;left:0;top:4px;height:18px;border-radius:4px;background:var(--pink)}
+.db .val{font-size:15px;text-align:right;white-space:nowrap}
+.db .val s{color:var(--soft)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+.steps li{counter-increment:s;position:relative;padding:0 0 14px 40px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--pinkbg);color:var(--pink);font-size:14px;display:grid;place-items:center;font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tags span{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--soft)}
+.real{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.real .card.ok{border-color:var(--mint)}
+.real .card.demo{border-color:#e0b44a}
+ul.plain{padding-left:1.2em;margin:8px 0}
+ul.plain li{margin-bottom:6px}
+footer{background:var(--hero);color:#d7daff;font-size:15px}
+footer h2{color:#fff;margin-bottom:12px}
+@media(max-width:860px){.sec{grid-template-columns:minmax(0,1fr)}.duo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+.gallery,.real{grid-template-columns:minmax(0,1fr)}
+.phone{grid-template-columns:minmax(0,1fr) minmax(0,130px)}
+.tl .row,.tl .axis{grid-template-columns:minmax(0,1fr);gap:4px}
+.tl .axis div:first-child{display:none}
+.db .row{grid-template-columns:minmax(0,1fr) 7.5em}
+.db .tr{grid-column:1/-1;grid-row:2}
+table{font-size:14px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--soft);font-weight:400}
+}
+@media(prefers-reduced-motion:no-preference){.receipt{transition:transform .4s}.receipt:hover{transform:rotate(0)}}
+</style>
+</head>
+<body>
+
+<section class="band hero">
+<div class="wrap">
+<div class="who">产品作品集 · 大J · 2026 Qoder 高校创造力大赛 StudyHack 赛道</div>
+<h1>五年后的我</h1>
+<p class="lede">一个陪大学生把日子过好的 AI 分身：把群里的杂事拆成任务，排进课表的空档，把最难的那件事先开个头。别的计划工具提醒你该做什么，它帮你把第一步做好。</p>
+<div class="meta">
+<span>我的角色 <b>产品负责人：需求、剧本、取舍、验收</b></span>
+<span>周期 <b>2026.11.09 – 11.28</b></span>
+<span>协作 <b>Claude 写代码 · Qoder 搭骨架与发布</b></span>
+<span>线上 <b><a href="https://five-years-later-1yiiog99svk.qoder.zone" style="color:#f6b8d2">five-years-later…qoder.zone</a></b></span>
+</div>
+<img class="shot" src="img/s01.jpg" alt="《五年后的我》首页：樱花河道背景，中间一团光，标题和三幕介绍，下方两个按钮">
+</div>
+</section>
+
+<div class="figs">
+<div><b>20 天</b><span>从需求文档到公开上线</span></div>
+<div><b>55 次</b><span>需求补充，每次改方向都写下原因</span></div>
+<div><b>299 项</b><span>自动化测试全部通过</span></div>
+<div><b>≈2′50″</b><span>评委路线估算，原来 4～5 分钟</span></div>
+</div>
+
+<nav class="toc" aria-label="目录">
+<a href="#bg">背景</a><a href="#research">调研</a><a href="#pain">痛点</a><a href="#chance">机会点</a><a href="#design">怎么设计</a><a href="#why">为什么</a><a href="#process">过程</a><a href="#test">测试</a><a href="#result">结果</a><a href="#iterate">迭代</a><a href="#reflect">反思</a>
+</nav>
+
+<section class="band" id="bg"><div class="wrap sec">
+<header><div class="n">项目背景</div><h2>我自己就是目标用户</h2></header>
+<div class="body">
+<p>我边工作边读书，事情多、时间碎。明明知道该做什么，却总是迟迟开不了头。比赛的 StudyHack 赛道要求做一个帮助学习科研的作品，我决定先做一个能帮到我自己的东西。</p>
+<div class="cards">
+<div class="card"><div class="k">赛事约束</div><p>3 周左右的开发时间；评委大约 3 分钟看一个作品；要部署在 Qoder Sites，并在帖子里说明开发过程。</p></div>
+<div class="card"><div class="k">我的约束</div><p>一个人做，课余时间开发；不想收集人脸和手机号；要在没有登录的情况下让评委玩起来。</p></div>
+</div>
+<p>所以第一天我做的不是写代码，而是写了一份 SPEC：一句话定位、10 个功能和它们的“落后时先砍哪个”、成功标准、隐私边界，以及三周的分步任务。之后的每一次改动，都以“决策补充”的形式追加在这份文档末尾。</p>
+</div></div></section>
+
+<section class="band" id="research"><div class="wrap sec">
+<header><div class="n">调研</div><h2>已有产品都停在“第一步”之前</h2><p>竞品分析、研究文献、自我观察，加上平台能力的摸底。</p></header>
+<div class="body">
+<div class="scroll"><table class="stack">
+<thead><tr><th>已有产品</th><th>做到哪一步</th><th>我想多做的</th></tr></thead>
+<tbody>
+<tr><td data-l="已有产品">MIT Future You</td><td data-l="做到哪一步">和 AI 生成的“未来的自己”聊一次</td><td data-l="我想多做的">未来的你每天参与你的行动</td></tr>
+<tr><td data-l="已有产品">大学生成长规划 Agent 工作流</td><td data-l="做到哪一步">生成计划、排进日历、打卡</td><td data-l="我想多做的">生成点开就能做的“启动包”</td></tr>
+<tr><td data-l="已有产品">Motion、Reclaim</td><td data-l="做到哪一步">自动排日程</td><td data-l="我想多做的">先做现实检查：时间不够就让你选砍、延或求助</td></tr>
+<tr><td data-l="已有产品">Finch 类宠物养成</td><td data-l="做到哪一步">照顾自己，宠物成长</td><td data-l="我想多做的">宠物就是未来的你，跟着故事长出样子</td></tr>
+</tbody></table></div>
+<div class="cards">
+<div class="card"><div class="k">研究依据</div><p>MIT 媒体实验室的 Future You 研究（Pataranutaporn 等，2024）发现，和 AI 生成的未来自己聊一次，能减轻焦虑，也让人觉得和未来的自己更近。</p></div>
+<div class="card"><div class="k">自我观察</div><p>“学英语”在我的待办里躺了一个月。我试过让 AI 生成学习计划，计划很漂亮，第二天还是没开始。</p></div>
+<div class="card"><div class="k">平台摸底</div><p>开工前先让 Qoder 回答 5 个问题：Sites 支不支持后端函数、环境变量、数据库、什么运行环境。结论决定了“全 Node.js”方案。</p></div>
+</div>
+<p class="note">诚实说明：这一版没有做系统的用户访谈，需求主要来自我自己和身边同学的经历。真人测试放在了下一步（见“反思”）。</p>
+</div></div></section>
+
+<section class="band" id="pain"><div class="wrap sec">
+<header><div class="n">痛点</div><h2>卡住人的不是计划，是开头那一下太重</h2></header>
+<div class="body">
+<ol class="steps">
+<li><h3>杂事散在群里</h3>DDL 藏在一长串群消息、通知和截图里，光是整理出“要做什么、什么时候交”就很累。</li>
+<li><h3>计划不现实</h3>一周能用的时间被课表切碎，计划却按理想状态写，塞不下就全部落空。</li>
+<li><h3>开头太重</h3>“写开题报告”这种任务太大，打开文档面对空白页就想逃。提醒越多，愧疚越多，开始得越晚。</li>
+<li><h3>做完了也记不住</h3>做到后来我发现第四个痛点：就算每天都按计划做完，回头看那几个月也想不起什么。记得住的反而是自己决定去做的那几天。</li>
+</ol>
+<div class="quote">第四点改变了这个产品。它不只是一个效率工具，还要问你：这件事是你想做的，还是清单让你做的？</div>
+</div></div></section>
+
+<section class="band" id="chance"><div class="wrap sec">
+<header><div class="n">机会点</div><h2>从“聊一次”到“每天一起做一点”</h2></header>
+<div class="body duo">
+<div>
+<ul class="plain">
+<li><b>把开头变轻。</b>难的事先由 TA 做好一部分，你只做最小的那一步，比如“这一段只写 5 句”。</li>
+<li><b>让排程讲真话。</b>先算这周能用几小时、还差几小时，不够就让你选，不硬塞。</li>
+<li><b>让日子是你选的。</b>不先问你以后做什么职业，而是问你想过什么样的生活；每晚只问一句：今天是你自己选的吗？</li>
+<li><b>用故事装下这一切。</b>未来的你带着一张“应该做的事”的清单回来，一路发现自己只记得你选过的日子。成长的是 TA，不是被说教的你。</li>
+</ul>
+</div>
+<div class="receipt" aria-label="TA 带回来的清单，被划掉的行换成了自己选的日子">
+<h4>清 单</h4>
+<s>06:30　起床</s><br>
+<s>07:00　背 50 个单词</s><br>
+<span class="new">周六　去河边走了走</span><br>
+<s>每天读 20 页论文</s><br>
+<span class="new">开题报告：今天只写 5 句</span><br>
+<s>周末也别停</s><br>
+<span class="new">和室友吃了火锅</span>
+</div>
+</div></div></section>
+
+<section class="band" id="design"><div class="wrap sec">
+<header><div class="n">怎么设计</div><h2>一条主线，三幕故事，对话就是主界面</h2><p>判断一个功能放不放进来，只看它是不是在帮“开头、卡时间、做想做的事、互相变好”里的一件。</p></header>
+<div class="body">
+<h3>核心闭环</h3>
+<div class="loop">
+<span>丢杂事</span><i>→</i><span>拆成任务和 DDL</span><i>→</i><span class="code">现实检查</span><i>→</i><span class="code">排进空档</span><i>→</i><span>帮我开头</span><i>→</i><span class="code">记一条能力证据</span><i>→</i><span>周信 / 成长线</span>
+</div>
+<p class="legend"><em style="background:var(--pinkbg)"></em>AI 负责理解和写　<em style="background:var(--skybg)"></em>代码负责计算和排程</p>
+<div class="gallery">
+<figure><img src="img/s03.jpg" alt="丢杂事：示例群消息被拆成任务卡片" loading="lazy"><figcaption>丢杂事：拿不准的 DDL 标“待确认”，不编。</figcaption></figure>
+<figure><img src="img/s04.jpg" alt="现实检查：可用 12 小时，需要 14 小时，缺口 2 小时，下面是砍、延、求助三个选项" loading="lazy"><figcaption>现实检查：能用 12 小时、要 14 小时，差 2 小时，你来选砍、延还是求助。</figcaption></figure>
+<figure><img src="img/s05.jpg" alt="排进本周：对话里出现启动包卡片，右栏切到本周日程" loading="lazy"><figcaption>“做”的事在对话里，右栏标签只用来“看”和“改”。</figcaption></figure>
+<figure><img src="img/s06.jpg" alt="启动包弹窗：今天只写研究背景的第一段，写满 5 句就算完成，附提纲和资料" loading="lazy"><figcaption>启动包：只给提纲和资料，不替你写正文。</figcaption></figure>
+</div>
+<h3 style="margin-top:28px">三幕叙事</h3>
+<div class="cards">
+<div class="card"><div class="k">第一幕 · 出发</div><p>TA 像个教练，拆任务、排时间、把难的事开个头。偶尔提一句清单，但不训人。</p></div>
+<div class="card"><div class="k">第二幕 · 动摇</div><p>TA 开始问：这是你想做的，还是我让你做的？你每周可以划掉清单上的一行。</p></div>
+<div class="card"><div class="k">第三幕 · 到达</div><p>TA 想起了那几年，第一次露出完整的样子，用你写过的话写下一条成长线。</p></div>
+</div>
+<div class="duo">
+<figure><img src="img/s07.jpg" alt="成长线：三幕各有日期段和一段 AI 写的小故事，标注自己选的天数" loading="lazy"><figcaption>成长线：AI 只写故事，“自己选的 10 天”这类数字由代码算好再交给它。</figcaption></figure>
+<figure><img src="img/s02.jpg" alt="第一封信：未来的你写给现在的你" loading="lazy"><figcaption>建档最后，TA 写来第一封信，标明“由 AI 根据你的回答写成”。</figcaption></figure>
+</div>
+</div></div></section>
+
+<section class="band" id="why"><div class="wrap sec">
+<header><div class="n">为什么这么设计</div><h2>每个取舍都有代价，我把代价也写下来</h2></header>
+<div class="body">
+<div class="scroll"><table class="stack">
+<thead><tr><th>决定</th><th>为什么</th><th>放弃了什么</th></tr></thead>
+<tbody>
+<tr><td data-l="决定">AI 只理解和写，排程和统计用代码算</td><td data-l="为什么">大模型会编数字。周信里的每个数字都必须来自数据库，排程要保证不重叠、不违反 DDL。</td><td data-l="放弃了什么">少了一些“AI 什么都能做”的炫技感</td></tr>
+<tr><td data-l="决定">所有 AI 调用返回固定 JSON，失败重试一次再用备用内容</td><td data-l="为什么">评委打开时模型可能慢或挂，体验不能断。</td><td data-l="放弃了什么">要多写一套备用文案和校验</td></tr>
+<tr><td data-l="决定">不够时给“砍 / 延 / 求助”，不硬塞</td><td data-l="为什么">硬塞出来的计划第二天就会落空，落空带来愧疚。</td><td data-l="放弃了什么">排程看起来没那么“满”</td></tr>
+<tr><td data-l="决定">建档不先定职业，只在两种日子里选一种过过看</td><td data-l="为什么">大学生最不确定的就是以后做什么，很多人迷失正是因为一开始就执着于某个职业。</td><td data-l="放弃了什么">删掉了已经做好的职业方向测试</td></tr>
+<tr><td data-l="决定">不上传照片，统一用角色大J</td><td data-l="为什么">大多数人电脑上没有一张自己的照片，门槛太高；也不想收人脸。</td><td data-l="放弃了什么">“Q 版的你”这个最初的卖点，图片生成代码保留在后端</td></tr>
+<tr><td data-l="决定">形象模型选快的 Flash，不用效果更好的 Pro</td><td data-l="为什么">实测 Pro 一张 34 秒，超过 30 秒的目标和 25 秒的接口时限；Flash 9～12 秒。</td><td data-l="放弃了什么">一些画面质感</td></tr>
+<tr><td data-l="决定">断了不惩罚，奖励“选择”不奖励“服从”</td><td data-l="为什么">打卡中断的惩罚会让人直接放弃整个应用。</td><td data-l="放弃了什么">连续打卡这种强留存手段</td></tr>
+<tr><td data-l="决定">原型就说是原型</td><td data-l="为什么">这一版还读不懂你自己的群消息。与其拆出不相干的任务让人以为是假的，不如 TA 直接说“这一版还读不懂”，再用示例演示。</td><td data-l="放弃了什么">演示时少了一点“魔法感”</td></tr>
+<tr><td data-l="决定">危机信号跳出角色、论文不代写正文</td><td data-l="为什么">陪伴不等于心理咨询；帮你开头不等于替你交作业。</td><td data-l="放弃了什么">无</td></tr>
+</tbody></table></div>
+</div></div></section>
+
+<section class="band" id="process"><div class="wrap sec">
+<header><div class="n">过程</div><h2>20 天，55 次需求补充</h2><p>我写需求和剧本、拍板取舍；Claude 按文档写代码；Qoder 搭骨架、翻译数据库迁移、发布和线上排错。</p></header>
+<div class="body">
+<div class="tl" id="tl" aria-label="版本时间线"></div>
+<p class="legend"><em style="background:var(--pink)"></em>做了并保留　<em style="background:repeating-linear-gradient(45deg,var(--pink) 0 3px,transparent 3px 5px);border:1px solid var(--pink)"></em>做了又撤回</p>
+<h3 style="margin-top:24px">每一步怎么推进</h3>
+<ol class="steps">
+<li><b>先写文档再动手。</b>每个任务按固定格式写：任务、背景、现象、修改范围、验收标准。</li>
+<li><b>先出计划，我确认后再写代码。</b>做完对照验收自测，报告真实结果，没过的也写出来。</li>
+<li><b>改方向就记一笔。</b>在 SPEC 末尾加一条“决策补充”，写清是谁定的、为什么、替代了前面哪一条。</li>
+<li><b>同一时间只有一方动代码。</b>切换到 Qoder 发布前先确认工作区干净，避免两边打架。</li>
+</ol>
+<div class="cards">
+<div class="card"><div class="k">平台踩坑</div><p>线上数据库不接受 <code>user</code>、<code>end</code>、<code>date</code> 这类保留字，也不支持级联删除。表名、列名全部改掉，“删除我的全部数据”改成按顺序逐张删。</p></div>
+<div class="card"><div class="k">线上排错</div><p>上线后接口全是 404。让函数在 404 时带回收到的地址，才看清网关加了一段每次部署都变的 <code>/app-&lt;部署编号&gt;</code> 前缀。不靠猜，靠证据。</p></div>
+</div>
+</div></div></section>
+
+<section class="band" id="test"><div class="wrap sec">
+<header><div class="n">测试</div><h2>测的是“评委 3 分钟能不能走完”</h2></header>
+<div class="body">
+<div class="cards">
+<div class="card"><div class="k">自动化测试 · 299 项</div><p>排程不重叠、示例日期不过期、能力证据和做完的事对得上、删除数据不误删别人的、背景音乐只用五声音阶……每次改动都跑一遍。</p></div>
+<div class="card"><div class="k">评委路线实测</div><p>以新用户身份从首页走到周信：没有报错，但认真看要 4～5 分钟。最耗时的是建档 16 问。据此改了 7 处。</p></div>
+<div class="card"><div class="k">线上验收清单</div><p>6 节、40 多条，逐条打勾：打得开、新用户路线、演示账号、真实 AI、安全边界、手机。Qoder 在第 3 秒和第 5 秒各截一张首页，发现按钮出来太慢。</p></div>
+<div class="card"><div class="k">安全与边界</div><p>“我不想活了”这类表达：跳出角色，给出 12356 等求助渠道，消息不保存。论文启动包里没有能直接交的正文。页面和网络请求里搜不到 key。</p></div>
+</div>
+</div></div></section>
+
+<section class="band" id="result"><div class="wrap sec">
+<header><div class="n">结果</div><h2>上线并通过验收，评委路线压进 3 分钟以内</h2><p>灰色是改之前，粉色是改之后。</p></header>
+<div class="body">
+<div class="db" id="db"></div>
+<p class="legend" style="margin-top:8px">评委路线时长是按动画时长和点击数估算的，还没有找真人掐表。</p>
+<h3 style="margin-top:26px">这一版哪些是真的</h3>
+<div class="real">
+<div class="card ok"><div class="k" style="color:var(--mint)">接了真实大模型</div><p>分身聊天、第一封信、成长线小故事。都标了“AI 生成”，线上已验过。</p></div>
+<div class="card demo"><div class="k" style="color:#b8860b">用示例数据演示</div><p>收群消息、识别课表截图、启动包内容。你发自己的消息，TA 会先说明这一版还读不懂。</p></div>
+</div>
+<div class="phone">
+<p style="margin-top:18px">不用登录、不用手机号和照片，打开就能玩；设置页可以一键删除全部数据。赶时间的评委可以直接点【看看用了一个月的我（演示）】，30 秒内看到走完三幕的成长线。手机上对话占满屏幕，标签从下往上拉起。</p>
+<figure style="margin:0"><img src="img/s08.jpg" alt="手机上的对话页" loading="lazy"><figcaption>手机对话页</figcaption></figure>
+</div>
+</div></div></section>
+
+<section class="band" id="iterate"><div class="wrap sec">
+<header><div class="n">迭代</div><h2>三次关键转向</h2></header>
+<div class="body">
+<ol class="steps">
+<li><h3>从“Q 版的你”到“未来的你”的故事</h3>v1.0 的卖点是“上传一张照片，得到一个 Q 版的你”。实测发现照片门槛太高，建档像填表。先把建档改成讲故事、一个一个问（v1.14、v1.17），最后干脆去掉照片，统一用大J（v1.34）。<div class="tags"><span>v1.0</span><span>v1.14</span><span>v1.17</span><span>v1.34</span></div></li>
+<li><h3>从“找工作”到“找生活”</h3>原来建档要做职业方向测试。我意识到学生毕业后找的不只是工作，而是想过的生活，于是改成用具体场景提问（v1.22），之后又进一步简化成“两种日子选一种过过看”（v1.28）。三幕叙事和“记不清那几年”的悬念也从这里长出来（v1.25、v1.30）。<div class="tags"><span>v1.22</span><span>v1.25</span><span>v1.28</span><span>v1.30</span></div></li>
+<li><h3>从“加功能”到“收主线”</h3>做到第 10 天，页面有对话、本周、日子、世界、我五个导航，评委 3 分钟看不完。我定了一条判断标准，把功能分成 P0 / P1 / P2，去掉导航栏、让对话当主界面（v1.33）。之后又加过“TA 的房间”和“TA 的家”，用这条标准检查后撤掉（v1.43）。<div class="tags"><span>v1.33</span><span>v1.41 撤</span><span>v1.42 撤</span><span>v1.43</span></div></li>
+</ol>
+</div></div></section>
+
+<section class="band" id="reflect"><div class="wrap sec">
+<header><div class="n">反思</div><h2>做对的，和还欠着的</h2></header>
+<div class="body duo" style="align-items:start">
+<div class="card"><div class="k" style="color:var(--mint)">做对的</div>
+<ul class="plain">
+<li>先写 SPEC 和“落后时先砍哪个”，范围失控时有据可依。</li>
+<li>每次转向都写原因，20 天后还能讲清楚每个决定。</li>
+<li>AI 和代码分工明确，数字可追溯，失败有兜底。</li>
+<li>原型诚实标注，不拿模拟数据充当成果。</li>
+</ul></div>
+<div class="card"><div class="k" style="color:var(--pink)">还欠着的</div>
+<ul class="plain">
+<li><b>核心能力还是示例：</b>真正读懂群消息和课表截图（T3）是下一步最重要的事。</li>
+<li><b>缺真人验证：</b>原计划 3 位没见过的同学掐表、我自己用 14 天对比“开头率”，数据还在攒。</li>
+<li><b>范围膨胀过：</b>衣柜、小冒险、背景音乐、桌面宠物都花了时间，房间和家做了又撤。下次更早用主线标准把关。</li>
+</ul></div>
+</div></div></section>
+
+<footer class="band"><div class="wrap">
+<h2>五年后的我</h2>
+<p>体验地址：<a href="https://five-years-later-1yiiog99svk.qoder.zone" style="color:#f6b8d2">https://five-years-later-1yiiog99svk.qoder.zone</a></p>
+<p>技术栈：React、Vite、Tailwind CSS、TypeScript；Hono、sql.js；Electron（Mac 桌面宠物）；DeepSeek（对话和写作）、火山方舟 Seedream（场景图）；Web Audio 现场合成背景音乐。</p>
+</div></footer>
+
+<script>
+{
+const phases=[
+["定义问题与搭骨架","v1.0–v1.8",9,10,0],
+["聊天为主 + 桌面宠物 + 故事化建档","v1.9–v1.19",10,11,0],
+["从“职业”到“生活”","v1.20–v1.24",13,18,0],
+["三幕叙事、大J、剧本定稿","v1.25–v1.32",18,19,0],
+["收主线：对话当主界面，去掉照片","v1.33–v1.35",19,19,0],
+["衣柜、小冒险、成长线","v1.36–v1.40",19,20,0],
+["TA 的房间 / TA 的家","v1.41–v1.42",20,20,1],
+["评委路线实测与自查","v1.46–v1.49",24,27,0],
+["上线、排错、验收、音乐","v1.50–v1.55",27,28,0]];
+const D0=9,N=20;
+const tl=document.getElementById('tl');
+tl.innerHTML=phases.map(([t,v,a,b,cut])=>`<div class="row"><div class="lab">${t}<small>${v} · 11/${a}${a===b?'':'–11/'+b}</small></div><div class="track"><div class="bar${cut?' cut':''}" style="left:${(a-D0)/N*100}%;width:${(b-a+1)/N*100}%"></div></div></div>`).join('')+`<div class="axis"><div></div><div><span>11/9</span><span>11/14</span><span>11/19</span><span>11/24</span><span>11/28</span></div></div>`;
+const rows=[
+["建档要点几下","用示例回答",16,6,"次"],
+["序章动画","可以跳过",25,16,"秒"],
+["第一幕开场动画","可以跳过",12.5,8.5,"秒"],
+["首页按钮出现","线上实测",5,2,"秒"],
+["评委路线全程","不跳动画",270,170,"秒"]];
+const fmt=(v,u)=>u==="秒"&&v>=60?`${Math.floor(v/60)}′${String(v%60).padStart(2,'0')}″`:`${v} ${u}`;
+document.getElementById('db').innerHTML=rows.map(([t,s,w,n,u])=>`<div class="row"><div class="lab">${t}<small>${s}</small></div><div class="tr"><div class="was" style="width:100%"></div><div class="now" style="width:${n/w*100}%"></div></div><div class="val"><s>${u==="秒"&&w===270?'4～5 分':fmt(w,u)}</s> → <b>${u==="秒"&&n===170?'≈2′50″':fmt(n,u)}</b></div></div>`).join('');
+}
+</script>
+</body>
+</html>

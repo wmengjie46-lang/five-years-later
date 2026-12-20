@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>未来的你 · 桌面版</title>
+    <link rel="icon" type="image/webp" href="/dj/avatar.webp" />
+    <!-- 桌宠是一层透明的大窗口，只有宠物和小窗是看得见的 -->
+    <style>
+      html, body { background: transparent !important; overflow: hidden; height: 100%; margin: 0; }
+    </style>
+  </head>
+  <body class="desk">
+    <div id="desk"></div>
+    <script type="module" src="/src/desk/main.tsx"></script>
+  </body>
+</html>

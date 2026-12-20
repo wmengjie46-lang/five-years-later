@@ -1,0 +1,14 @@
+{
+  "name": "five-years-later-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "五年后的我 · 桌面版：趴在桌面上的宠物，到点来找你",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "36.9.5"
+  }
+}

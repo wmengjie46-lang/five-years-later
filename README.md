@@ -191,6 +191,7 @@ Qoder 按我写的验收清单，开无痕浏览器逐条查：配置、6 个页
 - 后端和本地开发：Hono、sql.js；桌面版：Electron
 - 大模型：DeepSeek（分身聊天、第一封信、成长线）；图片：火山方舟 Seedream（场景图等，页面上标了“AI 生成”）
 - 背景音乐：浏览器里用 Web Audio 现场合成，没有用任何现成的曲子
+- 角色大J和服装素材：用 AI 工具生成
 - 参考：MIT Media Lab Future You 项目
 
 ## 九、本地运行
